@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%23667eea' stroke='white' stroke-width='5'/><text x='50' y='60' font-family='Arial' font-size='40' fill='white' text-anchor='middle' font-weight='bold'>🎯</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+    <div class="game-container">
+        <div class="logo">
+            <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="%23667eea"/>
+                        <stop offset="100%" stop-color="%23764ba2"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r="45" fill="url(%23logoGrad)" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="50" cy="50" r="25" fill="white" opacity="0.9"/>
+                <text x="50" y="58" font-family="'Segoe UI', Arial, sans-serif" font-size="28" fill="%23667eea" text-anchor="middle" font-weight="bold">NG</text>
+                <circle cx="75" cy="25" r="4" fill="white"/>
+                <circle cx="80" cy="30" r="2" fill="%23667eea"/>
+            </svg>
+        </div>
+        <h1>Number Guessing Game</h1>
+        
+        <!-- Range Setup Section -->
+        <div id="rangeSection" class="section active">
+            <p>Set the range for your secret number</p>
+            <div class="range-inputs">
+                <input type="number" id="minRange" placeholder="Min (e.g. 1)" min="1" value="1">
+                <input type="number" id="maxRange" placeholder="Max (e.g. 100)" min="2" value="100">
+            </div>
+            <button onclick="startGame()">Start Game</button>
+        </div>
+        
+        <!-- Guessing Section -->
+        <div id="gameSection" class="section">
+            <p>I picked a number between <span id="rangeDisplay"></span></p>
+            <input type="number" id="guessInput" placeholder="Enter your guess...">
+            <br>
+            <button onclick="makeGuess()">Guess</button>
+            <div class="stats">
+                <div class="stat">Attempts: <span id="attempts">0</span>/<span id="maxAttempts">7</span></div>
+            </div>
+            <div id="hint" class="hint"></div>
+        </div>
+        
+        <!-- Result Section -->
+        <div id="resultSection" class="section">
+            <div id="resultMessage"></div>
+            <p>The number was: <span id="secretNumberResult"></span></p>
+            <button onclick="resetGame()">Play Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
+
